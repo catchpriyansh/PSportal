@@ -1,0 +1,104 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F4F4F5",
+    "surface_hover": "#E4E4E7",
+    "primary": "#0F172A",
+    "primary_hover": "#1E293B",
+    "accent_blue": "#2563EB",
+    "accent_red": "#DC2626",
+    "accent_green": "#16A34A",
+    "text_primary": "#0F172A",
+    "text_secondary": "#64748B",
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "headings": "Manrope",
+    "body": "IBM Plex Sans",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl tracking-tight leading-none font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight leading-tight font-semibold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "tiny": "text-xs tracking-[0.2em] uppercase"
+    }
+  },
+  "spacing_and_layout": {
+    "container_padding": "p-6 md:p-8",
+    "gap_standard": "gap-6",
+    "radius": "rounded-sm",
+    "grid_strategy": "Control Room Grid (grid-cols-1 md:grid-cols-3 lg:grid-cols-4) with dense packing and cardless widget styles."
+  },
+  "surfaces": {
+    "dashboard_card": "bg-white border border-slate-200 rounded-sm shadow-none transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-slate-300",
+    "header": "bg-white border-b border-slate-200 z-50 sticky top-0",
+    "sidebar": "bg-slate-50 border-r border-slate-200",
+    "modal_overlay": "bg-black/60 backdrop-blur-sm"
+  },
+  "interactions": {
+    "hover": "Always set explicit text color on hover. Example: hover:bg-slate-900 hover:text-white",
+    "focus": "focus:ring-2 focus:ring-accent_blue focus:outline-none focus:ring-offset-2",
+    "motion": "transition-all duration-200 ease-in-out"
+  },
+  "icons_library": "@phosphor-icons/react",
+  "components_strategy": {
+    "buttons": "Flat, rounded-sm, high contrast. Primary: bg-primary text-white hover:bg-primary_hover.",
+    "inputs": "Shadcn standard, rounded-sm, focus:ring-accent_blue",
+    "tables": "Dense, left-aligned text, right-aligned numbers. border-b for rows, no vertical borders. hover:bg-slate-50",
+    "charts": "Shadcn/Recharts. Use structural blue and slate colors for data series. No 3D charts.",
+    "modals": "Backdrop blur bg-black/60, modal surface bg-white rounded-sm border border-slate-200 shadow-2xl."
+  },
+  "modules": {
+    "authentication": {
+      "layout": "Split screen. Left: Form. Right: Image/Abstract.",
+      "image_url": "https://images.unsplash.com/photo-1542621334-a254cf47733d",
+      "instructions": "Clean login form with Email/Password and Role selection (Professor, TA, Student)."
+    },
+    "dashboard_overview": {
+      "layout": "Top: KPI Cards (Budget left, Active Grants, Classes). Middle: Chart (Expenditure over time). Bottom: Upcoming deadlines calendar view.",
+      "instructions": "Use grid-cols-4 for top KPIs. Span-2 for charts."
+    },
+    "teaching_module": {
+      "layout": "Sidebar nav. Main area: Table of Classes. Click class -> Tabs (Students, Attendance, Marks, TAs).",
+      "instructions": "Use Shadcn Tabs. Dense tables for attendance and marks. Excel import/export buttons in header."
+    },
+    "research_module": {
+      "layout": "Bento grid for Grants, Students tracking. Milestones shown as a timeline.",
+      "instructions": "Use vertical timeline component for milestones. File upload dropzone for attachments."
+    },
+    "consultancy_module": {
+      "layout": "List of projects with expandable rows for cost components.",
+      "instructions": "Use high contrast data tables. Status badges (Active, Completed, Pending)."
+    },
+    "budget_module": {
+      "layout": "Donut charts for Budget Allocation vs Expenditure. Table for custom categories and funds.",
+      "instructions": "Highlight negative balances in accent_red. Positive in accent_green."
+    }
+  },
+  "image_urls": {
+    "login_background": {
+      "url": "https://images.unsplash.com/photo-1542621334-a254cf47733d",
+      "description": "Architectural abstract background for login screen split view."
+    },
+    "professor_avatar": {
+      "url": "https://images.unsplash.com/photo-1573878585435-b304412f4ebe",
+      "description": "Avatar for the Professor profile in the top right header."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use Light theme exclusively to ensure clarity in data-heavy views.",
+    "Implement the 'Control Room' bento grid using Tailwind.",
+    "Do not use heavily rounded corners. Stick to rounded-sm or rounded-none for a crisp, technical look.",
+    "Use Phosphor icons. Make sure to run 'yarn add @phosphor-icons/react'.",
+    "Ensure all interactive elements have 'data-testid' attributes.",
+    "Use Manrope for headings and IBM Plex Sans for body text. Load these from Google Fonts in index.html.",
+    "For tables, use Shadcn table components and customize to be dense with hover states.",
+    "Implement Recharts for Budget and Consultancy analytics.",
+    "Add 'Excel Export' and 'Import' buttons at the top right of the relevant module data tables.",
+    "Role-based access should reflect in the UI (e.g., TAs see limited views in the Teaching module)."
+  ]
+}
